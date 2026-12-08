@@ -263,7 +263,7 @@ CRAN_packages = c(
   "Seurat", "Matrix", "utils", "SeuratObject", "parallel",
   "minpack.lm", "stats", "ggplot2", "ggrepel", "methods",
   "VGAM", "parmigene", "data.table", "GA", "DDRTree",
-  "BiocManager", "devtools", "peakRAM", "qs"
+  "BiocManager", "devtools", "peakRAM", "qs2"
 )
 for (pac in CRAN_packages) {
   if (!requireNamespace(pac, quietly = TRUE)) {
@@ -379,7 +379,7 @@ scRNAseq@meta.data$original_seurat_annotations =
   scRNAseq@meta.data$seurat_annotations
 scRNAseq@meta.data$seurat_annotations = "Mono"
 
-qs::qsave(scRNAseq, file = "./scRNAseq.qsave")
+qs2::qs_save(scRNAseq, file = "./scRNAseq.qs2")
 ```
 
 ### Part 1: Data preprocessing (TFs, TGs, count matrices)
@@ -387,7 +387,7 @@ qs::qsave(scRNAseq, file = "./scRNAseq.qsave")
 **1.1 Identify TFs (`get_TFs_from_priors`, a five-stage pipeline)**
 
 ```r
-scRNAseq = qs::qread("./scRNAseq.qsave")
+scRNAseq = qs2::qs_read("./scRNAseq.qs2")
 
 genome_assembly = "hg38"   # supports hg38/hg19/mm10/mm9/rn6/dm6/dm3/ce11/ce10/sacCer3
 excluded_cell_types_in_priors = "NotExclude"   # disable cell type keyword filtering
@@ -438,8 +438,8 @@ Basic_Info = get_expression_matrix(
   scRNAseq = scRNAseq
 )
 # Returns four elements: scRNAseq_for_GRN, gene_for_GRN, TFs, TGs
-qs::qsave(Basic_Info, file =
-  "./1.3 Data Preprocessing - Filter Expression Matrix/Basic_Info.qsave")
+qs2::qs_save(Basic_Info, file =
+  "./1.3 Data Preprocessing - Filter Expression Matrix/Basic_Info.qs2")
 ```
 
 ### Part 2: Pseudotime, branches, and metacells
@@ -447,8 +447,8 @@ qs::qsave(Basic_Info, file =
 **2.1.1 Prepare data for the cell type of interest**
 
 ```r
-Basic_Info = qs::qread(
-  "./1.3 Data Preprocessing - Filter Expression Matrix/Basic_Info.qsave")
+Basic_Info = qs2::qs_read(
+  "./1.3 Data Preprocessing - Filter Expression Matrix/Basic_Info.qs2")
 interest_cell_type = unique(
   Basic_Info[["scRNAseq_for_GRN"]]@meta.data[["seurat_annotations"]])
 ncores = parallel::detectCores() - 1   # set to 1 on Windows
@@ -639,7 +639,7 @@ interest_cell_type_pGRN = infer_GRN(
 )
 ```
 
-`infer_GRN` applies the trained model of each branch to all candidate TF-TG pairs and re-optimizes strength. Candidate pairs are chunked at a fixed size, and **each chunk is written to disk by default (qs when available, otherwise RDS), keeping only lightweight file references**. This prevents a large relationship-by-model matrix from accumulating in memory. For small data, set `keep_in_memory = TRUE` to reproduce the all-in-memory behavior.
+`infer_GRN` applies the trained model of each branch to all candidate TF-TG pairs and re-optimizes strength. Candidate pairs are chunked at a fixed size, and **each chunk is written to disk by default (qs2 when available, otherwise RDS), keeping only lightweight file references**. This prevents a large relationship-by-model matrix from accumulating in memory. For small data, set `keep_in_memory = TRUE` to reproduce the all-in-memory behavior.
 
 **5.3 Select the best prediction for each relationship**
 
