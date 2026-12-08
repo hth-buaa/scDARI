@@ -27,4 +27,4 @@ Imports:
     data.table,
     dplyr,
     GA,
-    qs
+    qs2

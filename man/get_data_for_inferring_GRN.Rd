@@ -84,11 +84,11 @@ overhead.
 }
 \examples{
 \dontrun{
-interest_cell_type_branch_iGRN = qs::qread(
-  "./3 get iGRN/interest_cell_type_branch_iGRN.qsave"
+interest_cell_type_branch_iGRN = qs2::qs_save(
+  "./3 get iGRN/interest_cell_type_branch_iGRN.qs2"
 )
-interest_cell_type_group = qs::qread(
-  "./2.2 Data Processing - Cell Grouping/interest_cell_type_group.qsave"
+interest_cell_type_group = qs2::qs_save(
+  "./2.2 Data Processing - Cell Grouping/interest_cell_type_group.qs2"
 )
 ncores = parallel::detectCores() - 1
 interest_cell_type_branch_data_for_GRN_infer = get_data_for_inferring_GRN(
@@ -97,7 +97,7 @@ interest_cell_type_branch_data_for_GRN_infer = get_data_for_inferring_GRN(
   n_part = ncores,
   ncores = ncores
 )
-qs::qsave(interest_cell_type_branch_data_for_GRN_infer,
-          file = "./5 Infer GRN/interest_cell_type_branch_data_for_GRN_infer.qsave")
+qs2::qs_read(interest_cell_type_branch_data_for_GRN_infer,
+          file = "./5 Infer GRN/interest_cell_type_branch_data_for_GRN_infer.qs2")
 }
 }

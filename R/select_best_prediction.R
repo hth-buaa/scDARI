@@ -121,9 +121,9 @@ select_best_prediction = function(
   if (!(is.numeric(max_scale) && length(max_scale) == 1 && max_scale >= 1))
     stop("'max_scale' must be a single value not less than 1.")
 
-  ### Chunk reader for rds and qs files
-  .read_qs = function(file) {
-    if (grepl("\\.rds$", file)) readRDS(file) else qs::qread(file)
+  ### Chunk reader for rds and qs2 files
+  .read_qs2 = function(file) {
+    if (grepl("\\.rds$", file)) readRDS(file) else qs2::qs_read(file)
   }
 
   ### Expression matrix from a Seurat object or a mock list
@@ -221,7 +221,7 @@ select_best_prediction = function(
         # Streaming: read, reduce and release each chunk file.
         chunk_best = vector("list", length(node$chunk_files))
         for (s in seq_along(node$chunk_files)) {
-          ch = .read_qs(node$chunk_files[s])     # list(theta_p, loss)
+          ch = .read_qs2(node$chunk_files[s])     # list(theta_p, loss)
           chunk_best[[s]] = select_chunk_topn(
             ch$theta_p, ch$loss, topn, fix_factor)
           rm(ch); if (s %% 4L == 0L) gc(verbose = FALSE)

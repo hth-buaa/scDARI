@@ -106,7 +106,7 @@ exponentiation to preserve bit-identical results.
 }
 \note{
 \itemize{
-\item Chunk files use \code{qs::qsave} when \pkg{qs} is available and
+\item Chunk files use \code{qs2::qs_save} when \pkg{qs2} is available and
 fall back to \code{saveRDS} otherwise.
 \item The function enters the \code{5 Infer GRN} folder and restores the
 original working directory on exit, including on error.

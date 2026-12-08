@@ -74,7 +74,7 @@
 #'
 #' @note
 #' \itemize{
-#'   \item Chunk files use \code{qs::qsave} when \pkg{qs} is available and
+#'   \item Chunk files use \code{qs2::qs_save} when \pkg{qs2} is available and
 #'     fall back to \code{saveRDS} otherwise.
 #'   \item The function enters the \code{5 Infer GRN} folder and restores the
 #'     original working directory on exit, including on error.
@@ -120,9 +120,9 @@ infer_GRN = function(
   ### Chunk writer with an rds fallback
 
   .write_qs = function(x, file_base) {
-    if (requireNamespace("qs", quietly = TRUE)) {
+    if (requireNamespace("qs2", quietly = TRUE)) {
       f = file_base
-      qs::qsave(x, file = f)
+      qs2::qs_save(x, file = f)
     } else {
       f = paste0(file_base, ".rds")
       saveRDS(x, file = f)
